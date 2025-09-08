@@ -6,12 +6,12 @@ using Samples.Models;
 
 namespace Samples.IntegrationTests.Web;
 
-public class WebTests
+[Collection("Postgres Collection")]
+public class SimpleWebTests
 {
     [Fact]
     public async Task GetUser_ShouldReturnExistingUser()
     {
-        await ContainersHelper.StartPostgresContainer();
         var sampleAppFactory = new SampleAppFactory();
         var client = sampleAppFactory.CreateClient();
 
@@ -33,8 +33,6 @@ public class WebTests
 
         var response = await result.Content.ReadFromJsonAsync<User>();
         Assert.Equivalent(userInDb, response);
-
-        await ContainersHelper.StopPostgresContainer();
     }
 }
 

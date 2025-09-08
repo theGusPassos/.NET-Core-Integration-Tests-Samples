@@ -11,6 +11,13 @@ public class UserController(ApplicationDbContext dbContext) : ControllerBase
 {
     readonly ApplicationDbContext dbContext = dbContext;
 
+    [HttpGet]
+    public async Task<ActionResult<User>> GetUser()
+    {
+        var users = await dbContext.Users.ToListAsync();
+        return Ok(users);
+    }
+
     [HttpGet("{id}")]
     public async Task<ActionResult<User>> GetUser(string id)
     {
