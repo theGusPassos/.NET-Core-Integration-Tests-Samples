@@ -18,11 +18,12 @@ public class SampleAppFactory : WebApplicationFactory<SampleProgram>
                 ["ConnectionStrings:DefaultConnection"] = ContainersHelper.dbContainer.GetConnectionString(),
             }));
 
-        builder.ConfigureTestServices(services =>
+        builder.ConfigureTestServices(async services =>
         {
             var serviceProvider = services.BuildServiceProvider();
             using var dbContext = serviceProvider.GetRequiredService<ApplicationDbContext>();
             dbContext.Database.Migrate();
+            await DatabaseCleaner.CreateDatabaseRespawnPoint(ContainersHelper.dbContainer.GetConnectionString());
         });
     }
 }

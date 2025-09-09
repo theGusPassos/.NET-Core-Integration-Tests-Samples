@@ -13,7 +13,7 @@ public class PostgresFixture : IAsyncLifetime
     public Task DisposeAsync() => ContainersHelper.StopPostgresContainer();
 }
 
-[CollectionDefinition("Postgres Collection")]
+[CollectionDefinition(nameof(PostgresCollection), DisableParallelization = true)]
 public class PostgresCollection : ICollectionFixture<PostgresFixture>
 {
 }

@@ -12,10 +12,12 @@ public static class ContainersHelper
         .WithPortBinding(15432, PostgreSqlBuilder.PostgreSqlPort)
         .Build();
 
-    public static Task StartPostgresContainer()
-        => dbContainer.StartAsync();
+    public static Task StartPostgresContainer() => dbContainer.StartAsync();
 
-    public static Task StopPostgresContainer()
-        => dbContainer.StopAsync();
+    public static async Task StopPostgresContainer()
+    {
+        await dbContainer.StopAsync();
+        await dbContainer.DisposeAsync();
+    }
 }
 

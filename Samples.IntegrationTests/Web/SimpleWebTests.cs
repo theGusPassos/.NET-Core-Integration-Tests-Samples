@@ -2,12 +2,13 @@ using System.Net.Http.Json;
 using Bogus;
 using Microsoft.Extensions.DependencyInjection;
 using Samples.Db;
+using Samples.IntegrationTests.Collections;
 using Samples.Models;
 
 namespace Samples.IntegrationTests.Web;
 
-[Collection("Postgres Collection")]
-public class SimpleWebTests
+[Collection(nameof(PostgresCollection))]
+public class SimpleWebTests : DatabaseCleaner
 {
     [Fact]
     public async Task GetUser_ShouldReturnExistingUser()
@@ -33,6 +34,19 @@ public class SimpleWebTests
 
         var response = await result.Content.ReadFromJsonAsync<User>();
         Assert.Equivalent(userInDb, response);
+    }
+
+    [Fact]
+    public async Task GetUsers_ShouldReturnEmpty()
+    {
+        var sampleAppFactory = new SampleAppFactory();
+        var client = sampleAppFactory.CreateClient();
+
+        var result = await client.GetAsync($"/users");
+        Assert.True(result.IsSuccessStatusCode);
+
+        var response = await result.Content.ReadFromJsonAsync<User[]>();
+        Assert.Empty(response!);
     }
 }
 
