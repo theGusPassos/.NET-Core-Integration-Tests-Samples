@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+service UserService {
+    rpc GetUser (GetUserRequest) returns (GetUserResponse);
+    rpc GetUsers (GetUsersRequest) returns (GetUsersResponse);
+}
+
+message GetUserRequest {
+    string user_id = 1;
+}
+
+message GetUserResponse {
+    UserProto user = 1;
+}
+
+message GetUsersRequest {
+}
+
+message GetUsersResponse {
+    repeated UserProto users = 1;
+}
+
+message UserProto {
+   string id = 1;
+   string name = 2;
+   string email = 3;
+}
+

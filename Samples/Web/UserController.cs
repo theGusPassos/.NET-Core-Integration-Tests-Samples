@@ -12,7 +12,7 @@ public class UserController(ApplicationDbContext dbContext) : ControllerBase
     readonly ApplicationDbContext dbContext = dbContext;
 
     [HttpGet]
-    public async Task<ActionResult<User>> GetUser()
+    public async Task<ActionResult<User>> GetUsers()
     {
         var users = await dbContext.Users.ToListAsync();
         return Ok(users);

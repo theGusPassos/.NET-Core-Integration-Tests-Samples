@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Samples.GrpcCommon\Samples.GrpcCommon.csproj" />
     <ProjectReference Include="..\Samples\Samples.csproj" />
   </ItemGroup>
-
 </Project>
