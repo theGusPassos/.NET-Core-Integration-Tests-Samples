@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+import "Protos/user.proto";
+
+service TenantService {
+    rpc GetTenantWithUsers (GetTenantWithUsersRequest) returns(GetTenantWithUsersResponse);
+}
+
+message GetTenantWithUsersRequest {
+}
+
+message GetTenantWithUsersResponse {
+    string tenant_name = 1;
+    repeated UserProto users = 2;
+}
+
+

@@ -1,9 +1,9 @@
-using System.Net.Http.Json;
 using Bogus;
 using Grpc.Net.Client;
 using Microsoft.Extensions.DependencyInjection;
 using Samples.Db;
 using Samples.IntegrationTests.Collections;
+using Samples.IntegrationTests.Factories;
 using Samples.Models;
 
 namespace Samples.IntegrationTests.Web;

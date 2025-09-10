@@ -6,7 +6,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Samples.Db;
 
-namespace Samples.IntegrationTests;
+namespace Samples.IntegrationTests.Factories;
 
 public class SampleAppFactory : WebApplicationFactory<SampleProgram>
 {

@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Protobuf Include="Protos\users.proto" GrpcServices="Server,Client" />
+    <Protobuf Include="Protos\user.proto" GrpcServices="Server,Client" />
+    <Protobuf Include="Protos\tenant.proto" GrpcServices="Server,Client" />
   </ItemGroup>
 </Project>
