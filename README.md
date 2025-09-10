@@ -4,6 +4,8 @@
 
 Basic integration test samples for quick reference.
 
+[Post on Microsservices Integration Tests](https://gustavopassos.hashnode.dev/microsservices-integration-tests-in-net-core-grpc)
+
 ## Libraries
 
 - [XUnit](https://github.com/xunit/xunit)
@@ -25,8 +27,6 @@ dotnet test
 - grpc tests
 - tests with containers
 - tests with multiple services
-
-### My post on integration tests in microsservices...
 
 ### Collections
 
