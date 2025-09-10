@@ -19,13 +19,15 @@ public class MultipleServicesTests : DatabaseCleaner
             });
 
     [Fact]
-    public async Task GetUser_ShouldReturnExistingUser()
+    public async Task GetTenantWithUsersAsync_ShouldReturnExistingUserAndTenantName()
     {
         var sampleAppFactory = new SampleAppFactory();
         var sampleAppClient = sampleAppFactory.CreateClient();
 
         var anotherAppFactory = new AnotherServiceAppFactory();
-        anotherAppFactory.GrpcClients.Add(nameof(UserService.UserServiceClient), new (typeof(UserService.UserServiceClient), sampleAppClient));
+        anotherAppFactory.GrpcClients.Add(
+            nameof(UserService.UserServiceClient),
+            new (typeof(UserService.UserServiceClient), sampleAppClient));
 
         var client = new TenantService.TenantServiceClient(CreateGrpcChannel(anotherAppFactory.CreateClient()));
 
